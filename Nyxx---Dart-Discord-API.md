@@ -29,7 +29,7 @@ void main() {
 We provide small set of examples in [example directory](https://github.com/l7ssha/nyxx/tree/master/example).
 
 ## Docs
-Dartdocs are available at (my webiste)[https://l7ssha.pl/nyxx]. There are docs for latest builds.
+Dartdocs are available at [my webiste](https://l7ssha.pl/nyxx). There are docs for latest builds.
 
 ## Contributing to Nyxx
 
