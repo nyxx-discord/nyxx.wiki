@@ -9,4 +9,4 @@
 
 ### Framework
 - [[Basic Usage|BasicUsage]]
-- [[Introction|CommandIntroduction]]
+- [[CommandsFramework|CommandIntroduction]]
