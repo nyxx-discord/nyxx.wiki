@@ -15,6 +15,14 @@ import 'package:nyxx/browser.dart' as discord;
 discord.configureDiscordForBrowser();
 ```
 
+Next you'll need your key to create instance of `Client` class
+
+```dart
+discord.Client bot = new discord.Client('discord_token');
+```
+
+From this point bot is ready to listen to event
+
 ## Subscribe to events
 
 Basic listener to get all messages in channels to which bot has access. 
