@@ -30,6 +30,8 @@ Command class constructor which you have to override. It consist (for now) of 3 
  * name - Name of command or which text triggers this instance.
  * info - Information about what command does.
  * usage - Example usage of command.
+ * isAdmin - boolean indicates if command can run *ONLY* predefined users
+ * requiredRoles - List of role Ids as String which will be permitted to run command. 
  
 >*Note: Overriding a class isn't best way to achieve this - creating commands with lambdas is in WIP stage.*
  
