@@ -58,9 +58,11 @@ Now you're ready to rock!
 From version `0.18.0` you can handle few event which can take place when dispatching command
 
 ```dart
+abstract class EventHandler {
   Future commandNotFound(Message message);
   Future forAdminOnly(Message message);
   Future requiredPermission(Message message);
+}
 ``` 
 
 Override this class and add to CommandFramework instance:
