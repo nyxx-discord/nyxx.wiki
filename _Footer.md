@@ -1,1 +1,1 @@
-Nyxx wiki | Szymon Uglis, Hackzzila
+Nyxx wiki | l7ssha, Hackzzila
