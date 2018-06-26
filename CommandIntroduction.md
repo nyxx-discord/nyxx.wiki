@@ -33,6 +33,11 @@ Command class constructor which you have to override. It consist (for now) of 3 
  * isAdmin - boolean indicates if command can run *ONLY* predefined users
  * requiredRoles - List of role Ids as String which will be permitted to run command. 
  
+Also `Commands` class has many fields to fill with:
+ * `helpDirect` - if true bot sends help message to PM instead on current channel. True by default
+ * `eventHandler` - handles command dispatch events
+ * `ignoreBots` - If true bot will ignore all messages from other bots. True by default.
+ 
 >*Note: Overriding a class isn't best way to achieve this - creating commands with lambdas is in WIP stage.*
  
 When you're done with creating commands you can register these in handler:
@@ -46,3 +51,20 @@ commands.addMany([new PongCommand(), ...]);
 ```
 
 Now you're ready to rock!
+
+
+### EventHandler - handler dispatch events
+
+From version `0.18.0` you can handle few event which can take place when dispatching command
+
+```dart
+  Future commandNotFound(Message message);
+  Future forAdminOnly(Message message);
+  Future requiredPermission(Message message);
+``` 
+
+Override this class and add to CommandFramework instance:
+```dart
+var commandsListener = new discord.Commands('~~', bot)
+    ..add(new TestCommand())
+    ..eventHandler = new CustomEventHandler(); 
