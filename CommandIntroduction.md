@@ -43,7 +43,7 @@ Also `Commands` class has many fields to fill with:
 When you're done with creating commands you can register these in handler:
 
 ```dart
-commands.add(new PongCommand());
+commands.add(new PongCommand();
 
 //or using list of commands
 
