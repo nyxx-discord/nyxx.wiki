@@ -41,7 +41,8 @@
     ```dart
     await msg.deleteReaction(":heart:", "302359032612651009");
     ```
-* `edit({String content, Map embed, bool tts: false, String nonce, bool disableEveryone })` - Edits message. You can override all message settings.
+* `edit({String content, Map embed, bool tts: false, String nonce, bool disableEveryone })`
+    Edits message. You can override all message settings.
     - `content` - message content
     - `embed` - message embed
     - `tts` - idicates if message is precessed by 'Text to Speak'
