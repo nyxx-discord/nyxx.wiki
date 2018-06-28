@@ -1,12 +1,21 @@
 ## Nyxx
 - [[Home|Home]]
+- [[Basic Usage|BasicUsage]]
+
+### Other
 - [[Contributing|Contributing]]
 - [[FAQ|FAQ]]
-    
+
+### Main module
+- [[Client|Client]]
+- [[Guild|Guild]]
+- [[Message|Message]]
+- [[Embeds|Embeds]]
+- [[Channels|Channels]]
+
+### Commands module
+- [[CommandsFramework|CommandIntroduction]]
+  
 ### Events
 - [[Using Events|UsingEvents]]
 - [[List of Events|EventList]]
-
-### Framework
-- [[Basic Usage|BasicUsage]]
-- [[CommandsFramework|CommandIntroduction]]

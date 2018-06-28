@@ -35,8 +35,9 @@ Command class constructor which you have to override. It consist (for now) of 3 
  
 Also `Commands` class has many fields to fill with:
  * `helpDirect` - if true bot sends help message to PM instead on current channel. True by default
- * few Stream - handles command dispatch events
+ * 'few Streams' - handles command dispatch events
  * `ignoreBots` - If true bot will ignore all messages from other bots. True by default.
+ * `cooldown` - in seconds if greater than 0, framework will rate limit command invocation for command for specific user
  
 >*Note: Overriding a class isn't best way to achieve this - creating commands with lambdas is in WIP stage.*
  
@@ -58,9 +59,10 @@ Now you're ready to rock!
 From version `0.18.0` you can handle few event which can take place when dispatching command
 
 ```dart
-Stream<Message> commandNotFoundEvent;
-Stream<Message> forAdminOnlyEvent;
-Stream<Message> requiredPermissionEvent;
+StreamController<Message> _cooldownEventController; /// Invoked when user hits rate limit
+StreamController<Message> _commandNotFoundEventController; /// Invoked when can't find command
+StreamController<Message> _requiredPermissionEventController; /// Invoked when user don't have permissions to run command 
+StreamController<Message> _forAdminOnlyEventController; /// Invoked when non-admin user wants to run only admin command
 ``` 
 
 To make use of streams just listen to it:
