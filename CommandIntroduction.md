@@ -66,10 +66,10 @@ commands.add(new PingCommand());
 
 From version `0.18.0` you can handle few event which can take place when dispatching command
 
- * `_cooldownEventController` - Invoked when user hits rate limit
- * `_commandNotFoundEventController` - Invoked when can't find command
- * `_requiredPermissionEventController` - Invoked when user don't have permissions to run command 
- * `_forAdminOnlyEventController` - Invoked when non-admin user wants to run only admin command
+ * `cooldownEvent` - Invoked when user hits rate limit
+ * `commandNotFoundEvent` - Invoked when can't find command
+ * `requiredPermissionEvent` - Invoked when user don't have permissions to run command 
+ * `forAdminOnlyEvent` - Invoked when non-admin user wants to run only admin command
 
 To make use of streams just listen to it:
 ```dart
