@@ -12,6 +12,8 @@
 - [[Message|Message]]
 - [[Embeds|Embeds]]
 - [[Channels|Channels]]
+- [[Invite|Invite]]
+- [[Webhook|Webhook]]
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]
