@@ -14,7 +14,7 @@
 - [[Channels|Channels]]
 
 ### Commands module
-- [[CommandsFramework|CommandIntroduction]]
+- [[Basic of Commands|CommandIntroduction]]
   
 ### Events
 - [[Using Events|UsingEvents]]

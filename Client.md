@@ -18,6 +18,36 @@ Client(String _token, [ClientOptions _options]);
      As Map of (Id, [User](https://pub.dartlang.org/documentation/nyxx/latest/discord/User-class.html)).
  * `version` - Nyxx version
 
+### Streams
+
+Client has also few `Streams` to handle incoming events from gate.
+
+ * `onChannelCreate` - Emitted when a channel is created.
+ * `onChannelDelete` - Emitted when a channel is deleted.
+ * `onChannelUpdate` - Emitted when a channel is updated.
+ * `onDisconnect` - Emitted when a shard is disconnected from the websocket.
+ * `onGuildBanAdd` - Emitted when a member is banned.
+ * `onGuildBanRemove` - Emitted when a user is unbanned.
+ * `onGuildCreate` - Emitted when the client joins a guild.
+ * `onGuildDelete` - Emitted when the client leaves a guild.
+ * `onGuildMemberAdd` - Emitted when a member joins a guild.
+ * `onGuildMemberRemove` - Emitted when a user leaves a guild.
+ * `onGuildMemberUpdate` - Emitted when a member is updated.
+ * `onGuildUnavailable` - Emitted when a guild becomes unavailable.
+ * `onGuildUpdate` - onHttpError - Emitted when a HTTP request failed.
+ * `onHttpResponse` - Emitted when a successful HTTP response is received.
+ * `onMessage` - Emitted when a message is received.
+ * `onMessageDelete` - Emitted when a message is deleted.
+ * `onMessageUpdate` - Emitted when a message is edited.
+ * `onPresenceUpdate` - Emitted when a member's presence is changed.
+ * `onRatelimited` - Sent when the client is ratelimited, either by the ratelimit handler itself, or when a 429 is received.
+ * `onRaw` - Emitted when a raw packet is received from the websocket connection.
+ * `onReady` - Emitted when the client is ready.
+ * `onRoleCreate` - Emitted when a role is created.
+ * `onRoleDelete` - Emitted when a role is deleted.
+ * `onRoleUpdate` - Emitted when a role is updated.
+ * `onTyping` - Emitted when a user starts typing.
+
 ### Methods
  * `destroy()` - Destroys the websocket connection, and all streams. Always call this method before terminating program. 
  * `getinvite(String code)` - gets [Invite](https://pub.dartlang.org/documentation/nyxx/latest/discord/Invite-class.html) of specified code

@@ -23,7 +23,7 @@
  * `roles` - The guild's roles.
  * `shard` - The shard that the guild is on.
  * `verificationLevel` - The guild's verification level.
- 
+
 ### Methods
  * `ban(String id, [ int deleteMessageDays = 0 ])` - ban user by it's id.
     - `id` - [User's](https://pub.dartlang.org/documentation/nyxx/latest/discord/User-class.html) id
