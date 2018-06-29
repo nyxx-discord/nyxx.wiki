@@ -7,7 +7,7 @@ Commands class constructor which you have to override. It consist (for now) of 3
 
 ### Properties
  
-Also ommands class has many fields to fill with:
+Also Commands class has many fields to fill with:
  * `helpDirect` - if true bot sends help message to PM instead on current channel. True by default
  * `ignoreBots` - If true bot will ignore all messages from other bots. True by default.
  * `cooldown` - in seconds if greater than 0, framework will rate limit command invocation for command for specific user

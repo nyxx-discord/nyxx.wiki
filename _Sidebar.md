@@ -18,7 +18,7 @@
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]
-- [Commands Class|CommandsClass]
+- [[Commands Class|Commands]]
 
 ### Events
 - [[Using Events|UsingEvents]]
