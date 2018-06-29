@@ -14,6 +14,7 @@
 - [[Channels|Channels]]
 - [[Invite|Invite]]
 - [[Webhook|Webhook]]
+- [[User|User]]
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]

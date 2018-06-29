@@ -165,3 +165,4 @@ Represents [Guilds](https://pub.dartlang.org/documentation/nyxx/latest/discord/G
     - `bitrate` - Channel's bitrate
     - `position` - Channel's position
     - `userLimit` - The channel's user limit.
+    
