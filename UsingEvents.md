@@ -3,7 +3,7 @@ There are concept of discord events. Discord sends events via websocket and Nyxx
 [`Client`](https://l7ssha.pl/nyxx/discord/Client-class.html) class has all supported events. To get data from just `.listen(() => ...)` to it:
 
 ```dart
-bot.onMessage.listen((discord.MessageEvent e) {
+bot.onMessage.listen((nyxx.MessageEvent e) {
     if (e.message.content == "!ping") {
         e.message.channel.sendMessage(content: "Pong!");
     }

@@ -18,7 +18,8 @@
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]
-  
+- [Commands Class|CommandsClass]
+
 ### Events
 - [[Using Events|UsingEvents]]
 - [[List of Events|EventList]]
