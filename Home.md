@@ -4,7 +4,7 @@ This wiki is under development - contributions are welcome!
 ## Quick example
 ```dart
 import 'package:nyxx/nyxx.dart' as discord;
-import 'package:nyxx/setup.vm..dart' as discord;
+import 'package:nyxx/setup.wm.dart' as discord;
 
 import 'dart:async';
 import 'dart:io';
