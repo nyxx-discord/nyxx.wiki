@@ -4,7 +4,7 @@
 
 * `attachments` - Map of (Id, [Attachment](https://pub.dartlang.org/documentation/nyxx/latest/discord/Attachment-class.html))
 * `author` - Author of message as [User](https://pub.dartlang.org/documentation/nyxx/latest/discord/User-class.html) instance
-* `channel` - Channel in which message was sent
+* `channel` - Channel in which message was sent.
 * `client` - Instance of bot as [Client](https://pub.dartlang.org/documentation/nyxx/latest/discord/Client-class.html)
 * `content` - Contents of message
 * `createdAt` - [DateTime](https://api.dartlang.org/dev/2.0.0-dev.63.0/dart-core/DateTime-class.html) when message was created

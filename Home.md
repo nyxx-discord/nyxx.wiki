@@ -3,8 +3,8 @@ This wiki is under development - contributions are welcome!
 
 ## Quick example
 ```dart
-import 'package:nyxx/discord.dart' as discord;
-import 'package:nyxx/vm.dart' as discord;
+import 'package:nyxx/nyxx.dart' as discord;
+import 'package:nyxx/setup.vm..dart' as discord;
 
 import 'dart:async';
 import 'dart:io';
@@ -29,7 +29,11 @@ void main() {
 We provide small set of examples in [example directory](https://github.com/l7ssha/nyxx/tree/master/example).
 
 ## Docs
-Dartdocs are available at [my webiste](https://l7ssha.pl/nyxx). There are docs for latest builds.
+~~Dartdocs are available at [my webiste](https://l7ssha.pl/nyxx). There are docs for latest builds.~~
+
+Docs are published at [dartdocs.org](https://www.dartdocs.org/documentation/nyxx/latest/): [Read here](https://www.dartdocs.org/documentation/nyxx/latest/)
+
+[Here](https://l7ssha.pl/nyxx) you can read docs for `development` branch.
 
 ## Contributing to Nyxx
 
