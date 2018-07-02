@@ -1,9 +1,21 @@
 [Command](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html) class is base class for all commands. 
 Constructor of subclass must define it's 3 variables:
-    - `name` - Command's name
-    - `help` - Help for command
-    - `usage` - example usage of command
+    * `name` - Command's name
+    * `help` - Help for command
+    * `usage` - example usage of command
     
+```dart
+class PongCommand {
+    PongCommand() {
+        this.name = "ping";
+        this.help = "Checks if bot is connected!";
+        this.usage = "!ping";
+    }
+    
+    // [CLASS BODY]
+}
+```
+
 ### Properties
   * `name` - Name of command. Text which will trigger execution
   * `help` - Help string. Used to generate help message.
