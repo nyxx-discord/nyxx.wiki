@@ -18,7 +18,7 @@
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]
-- [[Command Class|Commands]]
+- [[Commands Class|Commands]]
 - [[Command Class|Command]]
 - [[Instance, Mirrors CommandFramework|CommandsFramework]]
 
