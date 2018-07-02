@@ -2,24 +2,26 @@ CommandFramework is feature added in fork. It wraps around messageCreate event a
 
 >*Note: Commands framework are currently in beta. It's working, but further feedback is needed.*
 
-## Quick-peek
+## Fast forward
 
-All you had to do is create [`Client`](https://l7ssha.pl/nyxx/discord/Client-class.html) normally and pass client to new instance of [`Commands`](https://l7ssha.pl/nyxx/discord/Commands-class.html).
+All you had to do is create [`Client`](https://l7ssha.pl/nyxx/discord/Client-class.html) normally and pass client to new instance of [InstanceCommandFramework]() or [MirrorsCommandFramework]().
+First one is faster but doesn't have subcommands feature.
 
 ```dart
 discord.Client bot = new discord.Client(Platform.environment['DISCORD_TOKEN']);
-var commands = new discord.Commands('!', bot);
+var commands = new discord.InstanceCommandFramework('!', bot);
 ```
 
 Now you have to register some commands. Create commands by overriding [`Command`](https://l7ssha.pl/nyxx/discord/Command-class.html) class.
+This class featurs `context` variable which provides all data from event.
 
 ```dart
 class PongCommand extends discord.Command {
   PongCommand() : super("ping", "Checks if bot is connected!", "!ping");
 
   @override
-  run(discord.Message message) async {
-    await message.channel.sendMessage(content: "Pong!");
+  run() async {
+    await context.message.channel.send(content: "Pong!");
   }
 }
 ```
