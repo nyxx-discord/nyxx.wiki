@@ -1,6 +1,6 @@
 From version `0.20.0` Nyxx features 2 ways to handle commands, via:
- * [MirrorsCommandFramework]()
- * [InstanceCommandFramework]()
+ * [MirrorsCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/MirrorsCommandFramework-class.html)
+ * [InstanceCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/InstanceCommandFramework-class.html)
  
 ### MirrorsCommandFramework
 
@@ -32,7 +32,7 @@ When message content is shorter than 2 words it invokes main methods without eve
 ### InstanceCommandFramework
 
 `Old-style` command handler which just holds registry of commands and tries to match message to registered commands.
-It's faster than [MirrorsCommandFramework]() because it doesn't look up for subcommands - just matches command and runs main method.
+It's faster than [MirrorsCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/MirrorsCommandFramework-class.html) because it doesn't look up for subcommands - just matches command and runs main method.
 
 ```dart
 class AliasCommand extends command.Command {

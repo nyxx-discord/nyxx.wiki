@@ -1,4 +1,4 @@
-[Command]() class is base class for all commands. 
+[Command](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html) class is base class for all commands. 
 Constructor of subclass must define it's 3 variables:
     - `name` - Command's name
     - `help` - Help for command

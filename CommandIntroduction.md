@@ -4,7 +4,7 @@ CommandFramework is feature added in fork. It wraps around messageCreate event a
 
 ## Fast forward
 
-All you had to do is create [`Client`](https://l7ssha.pl/nyxx/discord/Client-class.html) normally and pass client to new instance of [InstanceCommandFramework]() or [MirrorsCommandFramework]().
+All you had to do is create [`Client`](https://pub.dartlang.org/documentation/nyxx/latest/nyxx/Client-class.html) normally and pass client to new instance of [InstanceCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/InstanceCommandFramework-class.html) or [MirrorsCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/MirrorsCommandFramework-class.html).
 First one is faster but doesn't have subcommands feature.
 
 ```dart
@@ -12,7 +12,7 @@ discord.Client bot = new discord.Client(Platform.environment['DISCORD_TOKEN']);
 var commands = new discord.InstanceCommandFramework('!', bot);
 ```
 
-Now you have to register some commands. Create commands by overriding [`Command`](https://l7ssha.pl/nyxx/discord/Command-class.html) class.
+Now you have to register some commands. Create commands by overriding [`Command`](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html) class.
 This class featurs `context` variable which provides all data from event.
 
 ```dart
