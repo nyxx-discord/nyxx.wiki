@@ -43,5 +43,21 @@
     - `userLimit` -  if creating [VoiceChannel](https://pub.dartlang.org/documentation/nyxx/latest/discord/VoiceChannel-class.html) sets max users
     ```dart
     var channel = await guild.createChannel("Nowy kanal", "0");
-    ```   
- 
+    ```
+ * `addRole(User user, Role role)` - adds Role to specific user
+ * `createRole()` - creates empty [Role](https://l7ssha.pl/nyxx/nyxx/Role-class.html)
+ * `delete()` - deletes the [Guild](https://pub.dartlang.org/documentation/nyxx/latest/discord/Guild-class.html)
+ * `edit({String name: null, int verificationLevel: null, int notificationLevel: null, VoiceChannel afkChannel: null, int afkTimeout: null, String icon: null })` - edits guild and returns new, changed Guild object
+ * `editGuildEmbed(EmbedBuilder embed)` - edits Guild's embed.
+ * `getBans()` - Returns guild's bans
+ * `getEmoji()` - returns Emoji object with specified Id. It refers to Guild's custom emojis.
+ * `getGuildEmbed()` - returns Guild's embed
+ * `getMember(dynamic member)` - gets guild's member (You can pass Role, User, etc)
+ * `geVoiceRegions()` - returns available voice regions for guild
+ * `getWebhooks()` - gets list of guild webhooks
+ * `iconURL({String format: 'webp', int size: 128 })` - returns guild's icon. `Null` if guild's doesn't have icon
+ * `leave()` - leaves current guild
+ * `moveGuildChannel(String channelId, int newPosition)` - Moves channel
+ * `oauth2Authorize(app, [ int permissions = 0 ])` - Invites a bot to a guild. Only usable by user accounts. [...]
+ * `prune(int days)` - Prunes the guild, returns the amount of members pruned.
+ * `unban(String id)` - Unbans a user by ID.

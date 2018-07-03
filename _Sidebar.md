@@ -6,6 +6,8 @@
 - [[Contributing|Contributing]]
 - [[FAQ|FAQ]]
 
+- [[Snowflake|Snowflake]]
+
 ### Main module
 - [[Client|Client]]
 - [[Guild|Guild]]

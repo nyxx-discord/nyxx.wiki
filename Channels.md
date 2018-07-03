@@ -150,6 +150,7 @@ Represent text channel in guild aka server. Contains all tools to manipulate cha
     await channel.send(content: "Witam");
     await channel.stopTypingLoop();
     ```
+* `sendFile(List<String> filepaths, { String content: "", EmbedBuilder embed: null })` - sends files from `filepaths` to channel. Files alone are sent as is. In embed to reference to file use `{filename}` and file will be included.
 
 ## VoiceChannel
 
