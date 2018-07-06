@@ -1,4 +1,4 @@
-Snowflake object replaces all `String id` things. It has seamless integration - it can be easly converted to String and provides data about things wiich implememts this id system.
+Snowflake object replaces all `String id` things. It has seamless integration - it can be easly converted to String and from String.
 
 `toString()` returns `id` property - actual entity id
 

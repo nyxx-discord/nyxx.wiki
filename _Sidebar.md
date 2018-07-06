@@ -5,7 +5,6 @@
 ### Other
 - [[Contributing|Contributing]]
 - [[FAQ|FAQ]]
-
 - [[Snowflake|Snowflake]]
 
 ### Main module
