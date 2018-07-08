@@ -9,7 +9,6 @@ Embeds can contain many fields, every field can be fully customized, moreover ev
 Basic creating of embed looks like this. Every particular element will be discussed in later chapters.
 ```dart
 var footer = new nyxx.EmbedFooterBuilder()
-  ..iconUrl = "attachment://1rch.png"
   ..text = "Stopka";
 
 var author = new nyxx.EmbedAuthorBuilder()
@@ -78,3 +77,16 @@ Creates embed's footer. It's at bottom of embed. Can thumbnails.
 ### EmbedProviderBuilder
  * `name` - Name of provider
  * `url` - Url of provider
+
+## Attaching custom files to embed fileds
+
+When you want send file and attach it to embed you have to use `sendFile()` method from [MessagChannel](https://pub.dartlang.org/documentation/nyxx/latest/nyxx/Message-class.html).
+ 
+When referencing in embed to file surround file name with `{}` like in example:
+ ```dart
+ var embed = new EmbedBuilder("Title")
+   ..thumbnail = "{kitten.png}";
+ 
+ var msg = channel.sendFile(["kitten.png"], embed: embed)
+ ```
+File name in `{}` will be expanded to proper format and file will be included and displayed in embed.
