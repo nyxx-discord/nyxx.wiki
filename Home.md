@@ -24,6 +24,7 @@ void main() {
     }
   });
 }
+
 ```
 ## More examples
 We provide small set of examples in [example directory](https://github.com/l7ssha/nyxx/tree/master/example).

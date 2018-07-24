@@ -12,8 +12,8 @@ class PongCommand extends command.Command {
     this.help = "Checks if bot is connected!";
     this.usage = "!ping";
   }
-
-  @override
+  
+  @command.Maincommand
   run() async {
     await context.message.channel.send(content: "Pong!");
   }
@@ -25,9 +25,37 @@ class PongCommand extends command.Command {
 }
 ```
 
-When dispatcher detects if message content is longer than 2 words, it tries to find command in registry and match subcommand. If no subcommand found but there is more than 2 words it invokes main method (`run()`);
-
+When dispatcher detects if message content is longer than 2 words, it tries to find command in registry and match subcommand. If no subcommand found but there is more than 2 words it invokes method annotated with `@Maincommand`.
 When message content is shorter than 2 words it invokes main methods without even searching for subcommands.
+
+#### Services
+
+`MirrorsCommandFramework` supports dependency injection. It allows to injecting dependencies to command constructor and specific methods
+
+```dart
+ExampleService service;
+
+PongCommand(this.service) {
+  this.name = "ping";
+  this.help = "Checks if bot is connected!";
+  this.usage = "!ping";
+}
+
+@command.Maincommand
+run(AnotherService service) async {
+  await context.message.channel.send(content: service.data);
+}
+```
+
+Services are injected into framework when creating `MirrorCommandFramework` instance:
+
+```dart
+var commands = new command.MirrorsCommandFramework('!', bot, ["302359032612651009"])
+  ..registerServices([new Service("Siema")])
+  ..registerLibraryCommands();
+```
+
+It's possible to get automatically all commands within current isolate via `registerLibraryCommands()` method. This method registers all commands and performs services injecting.
 
 ### InstanceCommandFramework
 

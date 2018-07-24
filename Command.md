@@ -25,7 +25,8 @@ class PongCommand {
   * `cooldown` - Cooldown for command in seconds
   * `isHidden` - True if command is hidden, and it won't be displayed in help.
   * `aliases` - `List<String>` of aliases for command. Without `prefix`.
-  
+  * `logger` - Logger instance
+  * `context` - Contains context information about execution environment
 
 ### `delay()`
 
@@ -54,7 +55,7 @@ Let's take a closed look.
 ```dart
 @override
 run() async {
-    var mesg = await context.message.channel.send(content: context.message.content);
+    var mesg = await context.channel.send(content: context.message.content);
     var event = await delay(prefix: "##");
 
     if (event != null) print(event.message.content);
@@ -77,7 +78,6 @@ if (event != null) print(event.message.content);
 
 `delay()` return `Future<MessageEvent>` so make sure to await it.
 
-
 #### `delay()` signature
 
 ```dart
@@ -85,3 +85,23 @@ if (event != null) print(event.message.content);
 ```
     * `prefix` - matches commands with specified prefix
     * `ensureUser` - when true only matches message from original author of command invocation 
+
+### `nextMessages()`
+
+It takes x new messages from last messages channel. 
+
+```dart
+@command.Subcommand("witam")
+witam() async {
+  var messages = await nextMessages(2);
+  print(messages);
+}
+```
+
+#### `senMessage()` signature
+
+```dart
+nextMessages(int num, { Duration timeout: const Duration(seconds: 30) })
+```
+   * `num` - number of messages to get
+   * `timeout` - timeout time
