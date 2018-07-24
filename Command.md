@@ -51,7 +51,7 @@ class EchoCommand extends command.Command {
 }
 ```
 
-Let's take a closed look.
+Let's take a look.
 ```dart
 @override
 run() async {
