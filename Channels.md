@@ -38,7 +38,12 @@ This object has only different from [Channel](https://pub.dartlang.org/documenta
  * `recipients` - Map of (Id, [User](https://pub.dartlang.org/documentation/nyxx/latest/discord/User-class.html)) all recipients
  
 ### GuildChannel
-Represent channel on server. It's a mixin starting with version `0.21.0`. Is mixed into Textchannel and VoiceChannel.
+Represent channel on server. It's a mixin starting with version `0.21.0`. Is mixed into `TextChannel` and `VoiceChannel`.
+
+### Methods
+  - `editChannelPermission(PermissionsBuilder perms, Snowflake id, {String auditReason: ""})` - Allows to set permissions for channel. 
+    [id] param is ID of User or Role
+  - `deleteChannelPermission(Snowflake id, {String auditReason: ""})` - Deletes permission overwrite for given User or Role id
 
 ### Properties
  * `guild` - The [Guild](https://pub.dartlang.org/documentation/nyxx/latest/discord/Guild-class.html) that the channel is in.

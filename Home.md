@@ -4,13 +4,11 @@ This wiki is under development - contributions are welcome!
 ## Quick example
 ```dart
 import 'package:nyxx/nyxx.dart' as discord;
-import 'package:nyxx/setup.wm.dart' as discord;
 
 import 'dart:async';
 import 'dart:io';
 
 void main() {
-  discord.configureDiscordForVM();
   discord.Client bot =
       new discord.Client(Platform.environment['DISCORD_TOKEN']);
 
@@ -29,12 +27,16 @@ void main() {
 ## More examples
 We provide small set of examples in [example directory](https://github.com/l7ssha/nyxx/tree/master/example).
 
-## Docs
-~~Dartdocs are available at [my webiste](https://l7ssha.pl/nyxx). There are docs for latest builds.~~
+## Documentation and examples
 
-Docs are published at [dartdocs.org](https://www.dartdocs.org/documentation/nyxx/latest/): [Read here](https://www.dartdocs.org/documentation/nyxx/latest/)
+#### [Dartdocs](https://www.dartdocs.org/documentation/nyxx/latest/)
+Latest docs for newest release.
 
-[Here](https://l7ssha.pl/nyxx) you can read docs for `development` branch.
+#### [Dev docs](https://l7ssha.pl/nyxx)
+My website has docs for latests commits - You can read about incoming changes
+
+#### [Wiki](https://github.com/l7ssha/nyxx/wiki)
+Wiki docs are designed to match latest release.
 
 ## Contributing to Nyxx
 

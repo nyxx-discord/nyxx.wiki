@@ -19,9 +19,9 @@
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]
-- [[Commands Class|Commands]]
-- [[Command Class|Command]]
-- [[Instance, Mirrors CommandFramework|CommandsFramework]]
+- [[CommandsFramework|CommandsFramework]]
+- [[Command Context|CommandContext]]
+- [[Framework Annotations|Command]]
 
 ### Events
 - [[Using Events|UsingEvents]]

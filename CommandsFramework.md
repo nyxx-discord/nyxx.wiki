@@ -1,79 +1,138 @@
-From version `0.20.0` Nyxx features 2 ways to handle commands, via:
- * [MirrorsCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/MirrorsCommandFramework-class.html)
- * [InstanceCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/InstanceCommandFramework-class.html)
- 
-### MirrorsCommandFramework
+Version `0.23.0` deprecates all previous ways of handling command and introduces old, but rewritten system.
+Now library features only one system of commands hadling, and it's new generation of old `MirrorsCommandFramework`.
 
-This implementation uses 'dart:mirrors' to dispatch subcommands, so it provides subcommands capability.
-```dart
-class PongCommand extends command.Command {
-  PongCommand() {
-    this.name = "ping";
-    this.help = "Checks if bot is connected!";
-    this.usage = "!ping";
-  }
+###  How it works?
+
+To read how barely it works read [[CommandIntroduction|CommandIntroduction]]
+This Chapter will focus on more advanced topics.
+
+## CommandFramework
+
+`CommandsFramework` class is main point of all this. It registers commands dispatches it.
+
+### Creating new instance
+
+Constructor requires you to pass desired prefix for your commands and instance of [Client]().
+Rest can be set up by few properties
+
+ - `helpDirect` - Indicates if bots help message is sent to user via PM. True by default
+ - `ignoreBots` - Indicator if you want to ignore all bot messages, even if messages is current command. True by default.
+ - `game` - Sets default bots game
+
+### Events 
+
+`CommandsFramework` contains few which are used to control errors which can occur.
+  - `onCommandNotFound` - Fires when invoked command dont exists in registry 
+  - `onAdminOnlyError` - Invoked when non-admin user uses admin-only command.
+  - `onRequiredPermissionError` - Invoked when user didn't have enough permissions. 
+  - `onCooldown` Invoked when user hits command ratelimit. 
+  - `onCommandExecutionFail` - Emitted when command execution fails 
+  - `onWrongContext` - Emitted when command is only for DM and is invoked on Guild etc
+  - `onUnauthorizedNsfwAccess` - Emitted  when nsfw command is invoked in non nsfw context;
+  - `onRequiredTopicError` - Emitted when command is invoked in channel without required topic
   
-  @command.Maincommand
-  run() async {
-    await context.message.channel.send(content: "Pong!");
-  }
+### Methods
 
-  @command.Subcommand("gz")
-  Future<Null> witam() async {
-    await context.message.channel.send(content: "TO JEST GZ");
-  }
+ - `add(CommandContext command)` - This methods registers new command
+ - `addMany(List<CommandContext> commands)` - Registers list of commands
+ - `registerLibraryCommands()` - performs search of all classes which inherits from `CommandsContext` and tries 
+    to register these classes.
+ - `registerServices(List<Object> services)` - register services which cannot be registered automatically 
+    (constructor requires String with token etc)
+ - `registerLibraryServices()` - searches current isolate for instances of `Service` classes and tries to register these
+    as services.
+ - `registerTypeConverters(List<TypeConverter> converters )` - register List of type converters
+ 
+### Commands
+
+> *More on [Command](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html), 
+[CommandContext](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/CommandContext-class.html) [[here|Command]].*
+
+Command is creating by inheriting from 
+[CommandContext](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/CommandContext-class.html) and annotating class with 
+[@Command](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html) annotation.
+ - `CommandContext` provides some handy things to interact with discord API.
+ - `@Command()` annotation just allow framework to do his work.
+ 
+Command have to have specific build.
+ - main method of command has to be annotated with `@Maincommand()`
+ - methods of subcommands are annotated with `@Subcommand()`
+ 
+```dart
+@command.Subcommand("witam")
+witam() async {
+  var messages = await nextMessages(2);
+  print(messages);
 }
 ```
 
-When dispatcher detects if message content is longer than 2 words, it tries to find command in registry and match subcommand. If no subcommand found but there is more than 2 words it invokes method annotated with `@Maincommand`.
-When message content is shorter than 2 words it invokes main methods without even searching for subcommands.
+Methods should be async (and returns Future or Future<null>) - rest in on your way.
 
-#### Services
+### Services
 
-`MirrorsCommandFramework` supports dependency injection. It allows to injecting dependencies to command constructor and specific methods
+Framework allows to perform dependency injection in both command method and command constructor. 
+To [Service](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Service-class.html)s instances
+can also be injected other services (previously injected of course).
+
+Can be registered in 2 ways (all described above): 
+ - `registerServices(List<Object> services)`
+ - `registerLibraryServices()`
+
+### Type converters
+
+Framework can inject your command parameters and automatically convert it to proper type.
+If you're not happy of built-in type converters you can create your own and register it along with default.
+
+Out of the box type converters supports:
+ - int
+ - double
+ - String (obviously)
+ - DateTime
+ - TextChannel
+ - User
+ - GuildEmoji, UnicodeEmoji
+ - Role
+
+#### How it works?
+
+We have command like that:
+`!get channel #some-channel`
+
+This command returns information about channel. As parameter we are taking mention of channel. 
+In command handler it can be automatically converted to `TextChannel instance`.
+
+ ```dart
+@command.Subcommand("witam")
+witam(TextChannel channel) async {
+  reply(content: "${channel.id} - ${channel.name}");
+}
+ ```
+ 
+#### Implementing TypeConverter
 
 ```dart
-ExampleService service;
-
-PongCommand(this.service) {
-  this.name = "ping";
-  this.help = "Checks if bot is connected!";
-  this.usage = "!ping";
+// Example `service` to convert message to
+class Ex {
+  String gg;
+  
+  Ex(this.gg);
 }
 
-@command.Maincommand
-run(AnotherService service) async {
-  await context.message.channel.send(content: service.data);
-}
-```
-
-Services are injected into framework when creating `MirrorCommandFramework` instance:
-
-```dart
-var commands = new command.MirrorsCommandFramework('!', bot, ["302359032612651009"])
-  ..registerServices([new Service("Siema")])
-  ..registerLibraryCommands();
-```
-
-It's possible to get automatically all commands within current isolate via `registerLibraryCommands()` method. This method registers all commands and performs services injecting.
-
-### InstanceCommandFramework
-
-`Old-style` command handler which just holds registry of commands and tries to match message to registered commands.
-It's faster than [MirrorsCommandFramework](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/MirrorsCommandFramework-class.html) because it doesn't look up for subcommands - just matches command and runs main method.
-
-```dart
-class AliasCommand extends command.Command {
-  AliasCommand() {
-    this.name = "alias";
-    this.help = "Example of aliases";
-    this.usage = "!alias or !aaa";
-    this.aliases = ["aaa"];
-  }
-
+// Example converter
+class ExConverter extends TypeConverter<Ex> {
+  
+  // For now converter must implement method which returns a type of converter.
+  // Working on high performance fix for this
   @override
-  run() async {
-    await context.message.channel.send(content: context.message.content);
+  Type getType() => Ex;
+
+  // Logic for converting String message to your type.
+  // Return null if converting isn't successful.
+  @override
+  Ex parse(String from, Message msg) {
+    return new Ex(from);
   }
 }
 ```
+
+Type converter gives you additional `Message` object for converting context.
