@@ -16,6 +16,7 @@
 - [[Invite|Invite]]
 - [[Webhook|Webhook]]
 - [[User|User]]
+- [Permissions|Permissions]
 
 ### Commands module
 - [[Basic of Commands|CommandIntroduction]]
