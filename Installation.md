@@ -36,3 +36,13 @@ Run command to get dependencies
 ```bash
 pub get
 ```
+
+### Running bot
+
+To run run bot use:
+
+```bash
+dart --preview-dart-2 bin/filename.dart
+```
+
+Where `filename` is you executable file. `--preview-dart-2` allows to use new Dart2 syntax and features. 
