@@ -1,76 +1,44 @@
-Version `0.23.0` deprecates all previous ways of handling command and introduces old, but rewritten system.
-Now library features only one system of commands hadling, and it's new generation of old `MirrorsCommandFramework`.
+`CommandsFramework` allows to create commands for your bot with beautiful, declarative way.
 
-###  How it works?
+### Commands, Modules
 
-To read how barely it works read [[CommandIntroduction|CommandIntroduction]]
-This Chapter will focus on more advanced topics.
+To create a command you have to use `Command` and `Module` annotations. They associate classes as modules 
+and methods as command handlers. Nyxx allows to create modules with subcommands 
+or single top-level functions as singe keyword commands.
 
-## CommandFramework
-
-`CommandsFramework` class is main point of all this. It registers commands dispatches it.
-
-### Creating new instance
-
-Constructor requires you to pass desired prefix for your commands and instance of [Client]().
-Rest can be set up by few properties
-
- - `helpDirect` - Indicates if bots help message is sent to user via PM. True by default
- - `ignoreBots` - Indicator if you want to ignore all bot messages, even if messages is current command. True by default.
- - `game` - Sets default bots game
-
-### Events 
-
-`CommandsFramework` contains few which are used to control errors which can occur.
-  - `onCommandNotFound` - Fires when invoked command dont exists in registry 
-  - `onAdminOnlyError` - Invoked when non-admin user uses admin-only command.
-  - `onRequiredPermissionError` - Invoked when user didn't have enough permissions. 
-  - `onCooldown` Invoked when user hits command ratelimit. 
-  - `onCommandExecutionFail` - Emitted when command execution fails 
-  - `onWrongContext` - Emitted when command is only for DM and is invoked on Guild etc
-  - `onUnauthorizedNsfwAccess` - Emitted  when nsfw command is invoked in non nsfw context;
-  - `onRequiredTopicError` - Emitted when command is invoked in channel without required topic
-  
-### Methods
-
- - `add(CommandContext command)` - This methods registers new command
- - `addMany(List<CommandContext> commands)` - Registers list of commands
- - `registerLibraryCommands()` - performs search of all classes which inherits from `CommandsContext` and tries 
-    to register these classes.
- - `registerServices(List<Object> services)` - register services which cannot be registered automatically 
-    (constructor requires String with token etc)
- - `registerLibraryServices()` - searches current isolate for instances of `Service` classes and tries to register these
-    as services.
- - `registerTypeConverters(List<TypeConverter> converters )` - register List of type converters
- 
-### Commands
-
-> *More on [Command](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html), 
-[CommandContext](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/CommandContext-class.html) [[here|Command]].*
-
-Command is creating by inheriting from 
-[CommandContext](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/CommandContext-class.html) and annotating class with 
-[@Command](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Command-class.html) annotation.
- - `CommandContext` provides some handy things to interact with discord API.
- - `@Command()` annotation just allow framework to do his work.
- 
-Command have to have specific build.
- - main method of command has to be annotated with `@Maincommand()`
- - methods of subcommands are annotated with `@Subcommand()`
- 
+Top-level function as single keyword command:
 ```dart
-@command.Subcommand("witam")
-witam() async {
-  var messages = await nextMessages(2);
-  print(messages);
+/// `<prefix>single`, eq: `&&single`
+@Command(name: "single")
+Futute<void> singleCommand(CommandContext context) async {
+  await context.reply(content: "Example message");
 }
 ```
 
-Methods should be async (and returns Future or Future<null>) - rest in on your way.
+Example of creating modules with subcommands:
+```dart
+@Module("lvl")
+class LvlModule extends CommandContext {
+  /// `<prefix>lvl add`
+  @Command(name: "add") 
+  Future<void> addExp() async {
+    // Example of command that adds experience
+  }
+  
+  /// `<prefix>lvl check`
+  @Command(name: "check") 
+  Future<void> checkExp() async {
+    // Example of command that check user experience
+  }
+}
+```
+
+Command Modules have to extend `CommandContext` class.
+This class provides many useful methods to access and gather data from API. More about [[here|CommandContext]].
 
 ### Services
 
-Framework allows to perform dependency injection in both command method and command constructor. 
+Framework allows to perform dependency injection in both command method and command constructor.
 To [Service](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Service-class.html)s instances
 can also be injected other services (previously injected of course).
 
@@ -102,8 +70,8 @@ This command returns information about channel. As parameter we are taking menti
 In command handler it can be automatically converted to `TextChannel instance`.
 
  ```dart
-@command.Subcommand("witam")
-witam(TextChannel channel) async {
+@Command(name: "witam")
+Future<void> exHandler(TextChannel channel) async {
   reply(content: "${channel.id} - ${channel.name}");
 }
  ```
@@ -120,12 +88,6 @@ class Ex {
 
 // Example converter
 class ExConverter extends TypeConverter<Ex> {
-  
-  // For now converter must implement method which returns a type of converter.
-  // Working on high performance fix for this
-  @override
-  Type getType() => Ex;
-
   // Logic for converting String message to your type.
   // Return null if converting isn't successful.
   @override

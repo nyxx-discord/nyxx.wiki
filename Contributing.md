@@ -2,7 +2,7 @@
  1. Create fork
  2. Clone repo <br>
    ```bash
-   $ git clone https://github.com/ExampleName/Nyxx.git
+   $ git clone https://github.com/l7ssha/nyxx.git
    Cloning into 'Nyxx'...
    remote: Counting objects: 15377, done.
    remote: Total 15377 (delta 0), reused 0 (delta 0), pack-reused 15377

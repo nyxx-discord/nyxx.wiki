@@ -1,1 +1,1 @@
-Nyxx wiki | l7ssha, Hackzzila
+Nyxx wiki | 'l7ssha' ~Szymon Uglis

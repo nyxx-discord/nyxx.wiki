@@ -1,9 +1,6 @@
 ### Dart version
 
-Versions of nyxx <= `0.23.0` are using Dart `1.24.x`. If you wanna use older version of nyxx make supe you are using
-first version of nyxx;
-
-Versions >= `0.24.0` of nyxx are using Dart >= `2.0-dev.61`.
+Nyxx `>= 1.0.0` requires at least Dart 2.0 stable. Dart also works on latest Dart Dev.
 
 ### Create new project
 
@@ -18,17 +15,17 @@ description: A sample command-line application.
 version: 0.0.1
 
 environment:
-  sdk: '>=1.20.1 <2.0.0'
+  sdk: '>=2.0.0 <3.0.0'
 
 dependencies:
-  nyxx: "^0.23.0"
+  nyxx: "^1.0.0"
 ```
 
-And add it to you pubspec:
+And add it to your `.pubspec`:
 
 ```yaml
 dependencies:
-  nyxx: "^0.23.0"
+  nyxx: "^1.0.0"
 ``` 
 
 Run command to get dependencies
@@ -42,7 +39,5 @@ pub get
 To run run bot use:
 
 ```bash
-dart --preview-dart-2 bin/filename.dart
+dart bin/filename.dart
 ```
-
-Where `filename` is you executable file. `--preview-dart-2` allows to use new Dart2 syntax and features. 

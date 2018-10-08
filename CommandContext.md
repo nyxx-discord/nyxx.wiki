@@ -1,37 +1,13 @@
-[CommandContext](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/CommandContext-class.html) (previously `Command`) is class from which all commands must inherit. It provides few methods and 
+`CommandContext` is class from which all commands must inherit. It provides few methods and 
 properties to make easy creating bots.
-
-### Properties
-  - `channel` - Channel from where message come from
-  - `author` - Author of message
-  - `message` - Message that was sen
-  - `guild` - Guild in which message was sent
-  - `logger` - Logger for instance of command
-  
-Each field is filled by new commmand dispatch and contains information about execution context.
-
-### Creating help for module
-
-`CommandContext` now specifies `void getHelp(bool isAdmin, StringBuffer buffer)` method which is empty by default.
-You can override this method to create help for your command class/module
-
-```dart
-@override
-void getHelp(bool isAdmin, StringBuffer buffer) {
-  buffer.writeln("* alias, aaa - Reply with given name");
-  buffer.writeln("\t Usage: ![alias, aaa] <name>");
-  buffer.writeln("\t - witam - Gets next 2 messages");
-  buffer.writeln("\t - channel - returns id of channel");
-}
-```
 
 ### `reply()`
 
 It just is shorthand for `channel.send(..)`.
 
 ```dart
-@Maincommand
-Future run() async {
+@Command()
+Future<void> run() async {
   await reply(content: "hello!");
 }
 ```
@@ -41,8 +17,8 @@ Future run() async {
 It replies to message but after `duration` of time.
 
 ```dart
-@Maincommand
-Future run() async {
+@Command()
+Future<> run() async {
   await replyDelayed(const Duration(seconds: 2), content: "hello!");
 }
 ```
@@ -53,8 +29,8 @@ This message will be sent to channel after 2 seconds.
 It replies to message immediately and removes message after specified `duration`.
 
 ```dart
-@Maincommand
-Future run() async {
+@Command()
+Future<void> run() async {
   await replyTemp(const Duration(seconds: 2), content: "hello!");
 }
 ```
@@ -67,8 +43,8 @@ Method listens for new reactions and returns result as `Map<Emoji, int>`. Can be
 
 
 ```dart
-@Maincommand
-Future run() async {
+@Command()
+Future<void> run() async {
   var message = await reply(content: "hello!");
   var result = collectEmojis(message, const Duration(seconds: 30));
   
@@ -86,13 +62,13 @@ Future<Map<Emoji, int>> collectEmojis(Message msg, Duration duration)
 
 ### `nextMessage()`
 
-This command waits for additional messages/interaction from user. Basically it start listening for next matching command.
+This method command waits for additional messages/interaction from user. Basically it start listening for next matching command.
 
 ```dart
 @Command("echo")
 class EchoCommand extends command.Command {
-  @Maincommand
-  Future run() async {
+  @Command()
+  Future<void> run() async {
     var mesg =
         await reply(content: message.content);
     var event = await nextMessage(prefix: "##");
@@ -118,8 +94,8 @@ class EchoCommand extends command.Command {
 It takes x new messages from last message channel, and returns List of these messages.
 
 ```dart
-@command.Subcommand("witam")
-Future witam() async {
+@Command(name: "witam")
+Future<void> witam() async {
   var messages = await nextMessages(2);
   print(messages);
 }
@@ -132,3 +108,20 @@ nextMessages(int num, { Duration timeout: const Duration(seconds: 30) })
 ```
    * `num` - number of messages to get
    * `timeout` - timeout time
+
+### `getCodeBlocks()`
+
+This method is async generator which parses codeblocks from message and returns source code as String.
+
+```dart
+@Command(name: "witam")
+Future<void> witam() async {
+  var codeblocks = await getCodeBlocks().toList();
+}
+```
+
+####  signature
+
+```dart
+Stream<String> getCodeBlocks() async*
+```

@@ -1,5 +1,4 @@
-
-@jagrosh created good walkthrough how to get token and invite bot, so I'm just posting url here.
+@jagrosh created good walkthrough how to get token and invite bot, so I'm just posting link here.
 
 ### Getting a bot token
 
