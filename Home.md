@@ -32,7 +32,7 @@ We provide examples [here](https://github.com/l7ssha/nyxx/tree/master/example).
 
 ## Documentation, help and examples
 
-**Documentation on how, why and where everything works is hosted pub. 
+**Documentation on how, why and where everything works is hosted on pub. 
 This wiki just fills gap in docs with more descriptive guides and tutorials.**
 
 #### [Discord API docs](https://discordapp.com/developers/docs/intro)
