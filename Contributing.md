@@ -10,7 +10,6 @@
    Resolving deltas: 100% (8584/8584), done.
    Checking connectivity... done.
    ```
-   >*Replace `ExampleName` with Github username*
  3. Move to your cloned repo
  4. Create new branch which describes your work
    ```bash
@@ -26,7 +25,7 @@ Depending on your changes there are certain rules to follow:
      *Note: It's fine if output returns warnings or lints*
    * Keep your code consistent.
 2. Making a commit.
-   * Don't include many chnages in just one commit 
+   * Don't include many changes in just one commit 
    * Write proper documentation on what are you doing
 3. Making pull request
    * Pull request should have short description what are you done
