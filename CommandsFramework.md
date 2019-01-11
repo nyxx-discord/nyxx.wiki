@@ -1,46 +1,12 @@
 `CommandsFramework` allows to create commands for your bot with beautiful, declarative way.
 
-### Commands, Modules
-
-To create a command you have to use `Command` and `Module` annotations. They associate classes as modules 
-and methods as command handlers. Nyxx allows to create modules with subcommands 
-or single top-level functions as singe keyword commands.
-
-Top-level function as single keyword command:
-```dart
-/// `<prefix>single`, eq: `&&single`
-@Command(name: "single")
-Futute<void> singleCommand(CommandContext context) async {
-  await context.reply(content: "Example message");
-}
-```
-
-Example of creating modules with subcommands:
-```dart
-@Module("lvl")
-class LvlModule extends CommandContext {
-  /// `<prefix>lvl add`
-  @Command(name: "add") 
-  Future<void> addExp() async {
-    // Example of command that adds experience
-  }
-  
-  /// `<prefix>lvl check`
-  @Command(name: "check") 
-  Future<void> checkExp() async {
-    // Example of command that check user experience
-  }
-}
-```
-
-Command Modules have to extend `CommandContext` class.
-This class provides many useful methods to access and gather data from API. More about [[here|CommandContext]].
+Each properly declared method can be annotated with `Command` class. Command handler have to have `CommandContext` parameter and can declare any number of optional parameters of services or supported types to inject.
 
 ### Services
 
-Framework allows to perform dependency injection in both command method and command constructor.
-To [Service](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Service-class.html)s instances
-can also be injected other services (previously injected of course).
+Framework allows to perform dependency injection into command handler method.
+To [Service](https://pub.dartlang.org/documentation/nyxx/latest/nyxx.commands/Service-class.html) instances
+can also be injected other services (which were previously registered).
 
 Can be registered in 2 ways (all described above): 
  - `registerServices(List<Object> services)`
@@ -51,13 +17,13 @@ Can be registered in 2 ways (all described above):
 Framework can inject your command parameters and automatically convert it to proper type.
 If you're not happy of built-in type converters you can create your own and register it along with default.
 
-Out of the box type converters supports:
- - int
- - double
+These can be injected out of the box: 
+ - int, double, num
  - String (obviously)
  - DateTime
  - TextChannel
- - User
+ - VoiceState, VoiceChannel (under special conditions)
+ - User, Member
  - GuildEmoji, UnicodeEmoji
  - Role
 
@@ -66,7 +32,7 @@ Out of the box type converters supports:
 We have command like that:
 `!get channel #some-channel`
 
-This command returns information about channel. As parameter we are taking mention of channel. 
+This command returns information about channel, so as parameter we are taking mention of channel.
 In command handler it can be automatically converted to `TextChannel instance`.
 
  ```dart

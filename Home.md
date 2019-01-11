@@ -3,27 +3,32 @@ Welcome to the nyxx wiki!
 This wiki is under development - contributions are welcome!
 
 ## Quick example
+Basic usage:
 ```dart
-import 'package:nyxx/nyxx.dart';
-
-import 'dart:async';
-import 'dart:io';
-
 void main() {
-  Nyxx(Platform.environment['DISCORD_TOKEN']);
-  
-  // Client is global getter for current bot instance
-  client.onReady.listen((discord.ReadyEvent e) {
-    print("Ready!");
-  });
+  var bot = Nyxx(Platform.environment['DISCORD_TOKEN']);
 
-  client.onMessage.listen((MessageEvent e) {
+  bot.onMessageReceived.listen((MessageEvent e) {
     if (e.message.content == "!ping") {
-      e.message.channel.sendMessage(content: "Pong!");
+      e.message.channel.send(content: "Pong!");
     }
   });
 }
+```
 
+Commands:
+```dart
+void main() {
+  nyxx.Nyxx bot = nyxx.Nyxx(Platform.environment['DISCORD_TOKEN']);
+  command.CommandsFramework('!', bot)
+    ..admins = [nyxx.Snowflake("302359032612651009")]
+    ..registerLibraryCommands();
+}
+
+@Command(name: "single")
+Future<void> single(CommandContext context) async {
+  await context.reply(content: "WORKING");
+}
 ```
 
 ## More examples

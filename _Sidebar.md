@@ -1,9 +1,14 @@
 ## Nyxx
 - [[Home|Home]]
 - [[Installation|Installation]]
-- [[Basic Usage|BasicUsage]]
-- [[Events|Events]]
+- [[Getting Started|GettingStarted]]
+- [[Sharding|Sharding]]
 - [[Getting token and inviting bot|InviteBot]]
+
+### How To
+ - [[Send message, emojis|MessagesEmojis]]
+ - [[Create channels, Invites, etc.|ChannelsInvites]]
+ - [[Create embed|CreateEmbed]]
 
 ### Commands
 - [[CommandsFramework|CommandsFramework]]

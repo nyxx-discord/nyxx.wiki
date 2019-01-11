@@ -1,11 +1,11 @@
 ### Dart version
 
-Nyxx `>= 1.0.0` requires at least Dart 2.0 stable. Dart also works on latest Dart Dev.
+Nyxx `>= 0.3.0` requires at least Dart 2.0 stable. Nyxx also works on latest Dart Dev.
 
 ### Create new project
 
-Create new project by using embeded tools in IDEs like in IntelliJ Idea, generate project by [Stagehand]().
-Or just cretate `.pubspec.yml` and dart file in `/bin/bot.dart/`. 
+Create new project by using tools in IDEs like in IntelliJ Idea, generate project by [Stagehand](https://github.com/dart-lang/stagehand)
+or just cretate `.pubspec.yml` and dart file in `bot.dart` in same directory. 
 
 Example pubspec: 
 
@@ -18,17 +18,10 @@ environment:
   sdk: '>=2.0.0 <3.0.0'
 
 dependencies:
-  nyxx: "^1.0.0"
+  nyxx: "^0.3.0"
 ```
 
-And add it to your `.pubspec`:
-
-```yaml
-dependencies:
-  nyxx: "^1.0.0"
-``` 
-
-Run command to get dependencies
+Then run command to get dependencies
 
 ```bash
 pub get
@@ -36,7 +29,7 @@ pub get
 
 ### Running bot
 
-To run run bot use:
+To run bot use:
 
 ```bash
 dart bin/filename.dart
