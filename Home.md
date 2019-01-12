@@ -33,7 +33,7 @@ Future<void> single(CommandContext context) async {
 
 ## More examples
 
-We provide examples [here](https://github.com/l7ssha/nyxx/tree/master/example).
+We provide examples [here](https://github.com/l7ssha/nyxx/tree/development/example).
 
 ## Documentation, help and examples
 
@@ -50,7 +50,7 @@ Unofficial guild for Discord Bot developers. To get help with nyxx check `#dart_
 The dartdocs page will always have the documentation for the latest release.
 
 #### [Dev docs](https://l7ssha.github.io/nyxx)
-You can read about upcoming changes to the library on my website.
+You can read about upcoming changes in the library on my website.
 
 #### [Wiki](https://github.com/l7ssha/nyxx/wiki)
 Wiki documentation are designed to match the latest Nyxx release.
@@ -60,7 +60,7 @@ Wiki documentation are designed to match the latest Nyxx release.
 If you want to contribute to Nyxx, make sure to base your branch off of our development branch (or a feature-branch) and create your PR into that same branch. We will be rejecting any PRs between branches or into release branches!
 
 It is also highly recommended to get in touch with the Devs before opening Pull Requests (either through an issue or the Discord servers mentioned above).
-It is very possible that your change might already be in development or you missed something.
+It is very possible that your changes might already be in development or you missed something.
 
 More information can be found at the wiki page [[Contributing|Contributing]]
 
