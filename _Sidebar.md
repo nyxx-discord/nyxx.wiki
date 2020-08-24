@@ -10,7 +10,7 @@
  - [[Channel manipulations|Channels]]
 
 ### Commands
-- [[CommandsFramework|CommandsFramework]]
+- [[Getting started|CommandGettingStarted]]
 - [[Command Context|CommandContext]]
 
 ### Other
