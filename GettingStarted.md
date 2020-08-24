@@ -7,11 +7,11 @@ Your `pubspec.yaml` must declare `nyxx` dependency - to learn how to do it, [[na
 This is simple bot which replies to `!ping` with `pong`. 
 ```dart
 void main() {
-  var bot = Nyxx(Platform.environment['DISCORD_TOKEN']);
+  var bot = Nyxx("TOKEN");
 
-  bot.onMessageReceived.listen((MessageEvent e) {
-    if (e.message.content == "!ping") {
-      e.message.channel.send(content: "Pong!");
+  bot.onMessageReceived.listen((event) {
+    if (event.message.content == "!ping") {
+      event.message.channel.send(content: "Pong!");
     }
   });
 }
@@ -20,22 +20,22 @@ void main() {
 Let's explain what each line does:
 
 ```dart
-var bot = Nyxx(Platform.environment['DISCORD_TOKEN']);
+var bot = Nyxx("TOKEN");
 ```
-Here we are creating and starting new client with token specified in environment variable (NEVER hardcode your token into script), then assigning it into bot variable for later use.
+Here we are creating and starting new client with your token.
 
 ```dart
-bot.onMessageReceived.listen((MessageEvent e) {
-  if (e.message.content == "!ping") {
-    e.message.channel.send(content: "Pong!");
+bot.onMessageReceived.listen((event) {
+  if (event.message.content == "!ping") {
+    event.message.channel.send(content: "Pong!");
   }
-}
+});
 ```
-Here we are subscribing to `onMessageReceived` stream which will 'deliver' new messages to binded handler. Event is invoked with `MessageEvent` object which contains `Message` object for your usage.
+Here we are subscribing to `onMessageReceived` stream which will 'deliver' new messages to bind handler. Event is invoked with `MessageEvent` object which contains `Message` object for your usage.
 
 ```dart
-if (e.message.content == "!ping") {
-  e.message.channel.send(content: "Pong!");
+if (event.message.content == "!ping") {
+  event.message.channel.send(content: "Pong!");
 }
 ```
 We are checking if message's content is equal to `!ping` and if true we'll send `pong` message in original message channel.

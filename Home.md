@@ -6,11 +6,11 @@ This wiki is under development - contributions are welcome!
 Basic usage:
 ```dart
 void main() {
-  var bot = Nyxx(Platform.environment['DISCORD_TOKEN']);
+  var bot = Nyxx("TOKEN");
 
-  bot.onMessageReceived.listen((MessageEvent e) {
-    if (e.message.content == "!ping") {
-      e.message.channel.send(content: "Pong!");
+  bot.onMessageReceived.listen((event) {
+    if (event.message.content == "!ping") {
+      event.message.channel.send(content: "Pong!");
     }
   });
 }
@@ -19,37 +19,38 @@ void main() {
 Commands:
 ```dart
 void main() {
-  nyxx.Nyxx bot = nyxx.Nyxx(Platform.environment['DISCORD_TOKEN']);
-  command.CommandsFramework('!', bot)
-    ..admins = [nyxx.Snowflake("302359032612651009")]
-    ..registerLibraryCommands();
-}
+  final bot = Nyxx("TOKEN");
 
-@Command(name: "single")
-Future<void> single(CommandContext context) async {
-  await context.reply(content: "WORKING");
+  Commander(bot, prefix: "!!!")
+    ..registerCommand("ping", (context, message) => context.reply(content: "Pong!"));
 }
 ```
 
 ## More examples
 
-We provide examples [here](https://github.com/l7ssha/nyxx/tree/development/example).
+
+Nyxx examples can be found [here](https://github.com/l7ssha/nyxx/tree/development/nyxx/example).
+
+Commander examples can be found [here](https://github.com/l7ssha/nyxx/tree/development/nyxx.commander/example)
+
+### Example bots
+ - [Running on Dart](https://github.com/l7ssha/running_on_dart)
 
 ## Documentation, help and examples
 
-**Documentation on how, why and where everything works is hosted on pub. 
+**Dartdoc documentation is hosted on [pub](https://www.dartdocs.org/documentation/nyxx/latest/). 
 This wiki just fills gap in docs with more descriptive guides and tutorials.**
 
 #### [Discord API docs](https://discordapp.com/developers/docs/intro)
 Discord API documentation features rich descriptions about all topics that nyxx covers.
 
 #### [Discord API Guild](https://discord.gg/discord-api)
-Unofficial guild for Discord Bot developers. To get help with nyxx check `#dart_nyxx` channel.
+The unofficial guild for Discord Bot developers. To get help with nyxx check `#dart_nyxx` channel.
 
 #### [Dartdocs](https://www.dartdocs.org/documentation/nyxx/latest/)
 The dartdocs page will always have the documentation for the latest release.
 
-#### [Dev docs](https://l7ssha.github.io/nyxx)
+#### [Dev docs](https://nyxx.l7ssha.xyz)
 You can read about upcoming changes in the library on my website.
 
 #### [Wiki](https://github.com/l7ssha/nyxx/wiki)
@@ -57,10 +58,5 @@ Wiki documentation are designed to match the latest Nyxx release.
 
 ## Contributing to Nyxx
 
-If you want to contribute to Nyxx, make sure to base your branch off of our development branch (or a feature-branch) and create your PR into that same branch. We will be rejecting any PRs between branches or into release branches!
-
-It is also highly recommended to get in touch with the Devs before opening Pull Requests (either through an issue or the Discord servers mentioned above).
-It is very possible that your changes might already be in development or you missed something.
-
-More information can be found at the wiki page [[Contributing|Contributing]]
+Read [contributing document](https://github.com/l7ssha/nyxx/blob/development/CONTRIBUTING.md)
 

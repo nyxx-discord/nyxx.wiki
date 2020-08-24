@@ -1,1 +1,1 @@
-Nyxx wiki | 'l7ssha' ~Szymon Uglis
+Nyxx wiki | Szymon Uglis

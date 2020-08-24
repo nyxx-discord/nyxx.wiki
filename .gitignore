@@ -2,3 +2,4 @@
 #*
 *.html
 /flymd.md
+.idea/**

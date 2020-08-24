@@ -6,9 +6,8 @@
 - [[Getting token and inviting bot|InviteBot]]
 
 ### How To
- - [[Send message, emojis|MessagesEmojis]]
- - [[Create channels, Invites, etc.|ChannelsInvites]]
- - [[Create embed|CreateEmbed]]
+ - [[Send message|Messages]]
+ - [[Channel manipulations|Channels]]
 
 ### Commands
 - [[CommandsFramework|CommandsFramework]]

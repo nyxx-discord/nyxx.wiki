@@ -1,6 +1,4 @@
-### Dart version
-
-Nyxx `>= 0.3.0` requires at least Dart 2.0 stable. Nyxx also works on latest Dart Dev.
+## Stable
 
 ### Create new project
 
@@ -15,10 +13,10 @@ description: A sample command-line application.
 version: 0.0.1
 
 environment:
-  sdk: '>=2.0.0 <3.0.0'
+  sdk: '>=2.9.0 <3.0.0'
 
 dependencies:
-  nyxx: "^0.3.0"
+  nyxx: "^1.0.0"
 ```
 
 Then run command to get dependencies
@@ -32,5 +30,25 @@ pub get
 To run bot use:
 
 ```bash
-dart bin/filename.dart
+dart --enable-experiment=non-nullable --no-null-safety bin/filename.dart
+```
+
+## Latest release from git
+
+Example pubspec: 
+
+```yaml
+name: DiscordBot
+description: A sample command-line application.
+version: 0.0.1
+
+environment:
+  sdk: '>=2.9.0 <3.0.0'
+
+dependencies:
+  nyxx:
+      git:
+        url: git://github.com/l7ssha/nyxx.git
+        ref: development
+        path: nyxx
 ```
