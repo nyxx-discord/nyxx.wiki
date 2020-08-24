@@ -1,12 +1,3 @@
-***
-### Attention
-
-NYXX IS NOW UNDER REWRITE FOR DART 2.9. LOOK AT [THIS PULL REQUEST](https://github.com/l7ssha/nyxx/pull/43)
-
-If you have further questions, contact me via emial (szymon.uglis@hotmail.com) or ask in `#dart_nyxx` channel in Discord API guild  (https://discord.gg/discord-api).
-
-***
-
 Welcome to the nyxx wiki!
 
 This wiki is under development - contributions are welcome!
