@@ -1,1 +1,1 @@
-Nyxx wiki | Szymon Uglis
+Nyxx wiki | Szymon Uglis and contributors

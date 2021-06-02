@@ -3,25 +3,32 @@ Each shard is single connection to gateway and each shard receives new events fr
 
 ### Running bot with one shard
 
-If you don't specify any shard information - nyxx will create only one shard within current process.
+If you don't specify any shard information - nyxx will create number of shards that discord gateway requests, 
+which will be most likely 1 for most bots. 
 
-```dart 
-var bot = Nyxx("TOKEN");
+```dart
+void main() {
+  final bot = Nyxx("TOKEN", GatewayIntents.allUnprivileged);
+}
 ```
 
 ### Forcing certain number of shards
 
 ```dart
 void main() {
-  var bot = Nyxx(Platform.environment['DISCORD_TOKEN'],
-    options: ClientOptions(shardCount: 2));
+  final bot = Nyxx(
+      Platform.environment['DISCORD_TOKEN'], 
+      GatewayIntents.allUnprivileged, 
+      options: ClientOptions(shardCount: 2)
+  );
 
   bot.onMessageReceived.listen((MessageEvent e) {
     if (e.message.content == "!ping") {
-      e.message.channel.send(content: "Pong!");
+      e.message.channel.send(MessageBuilder.content("Pong!"));
     }
   });
 }
 ```
 
-In Nyxx constructor you have to specify `options` parameter with optional sharding info. Now client will spawn 2 shards and each shard will receive events from different guilds.
+In Nyxx constructor you have to specify `options` parameter with optional sharding info. 
+Now client will spawn 2 shards and each shard will receive events from different guilds.

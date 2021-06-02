@@ -1,9 +1,9 @@
 ## Setting up environment
  1. Create fork
- 2. Clone repo <br>
+ 2. Clone repo
    ```bash
    $ git clone https://github.com/l7ssha/nyxx.git
-   Cloning into 'Nyxx'...
+   Cloning into 'nyxx'...
    remote: Counting objects: 15377, done.
    remote: Total 15377 (delta 0), reused 0 (delta 0), pack-reused 15377
    Receiving objects: 100% (15377/15377), 21.64 MiB | 2.36 MiB/s, done.
