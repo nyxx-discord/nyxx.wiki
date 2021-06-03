@@ -21,12 +21,15 @@ Slash commands:
 ```dart
 void main() {
   final bot = Nyxx("<%TOKEN%>", GatewayIntents.allUnprivileged);
-  final interactions = Interactions(bot);
+  Interactions(bot)
+    ..registerSlashCommand(
+        SlashCommandBuilder("hi", "This is example slash command", [])
+          ..registerHandler((event) async {
+            await event.acknowledge();
 
-  interactions
-    ..registerHandler("test", "This is test comamnd", [], handler: (event) async {
-      await event.reply(MessageBuilder.content("This is example message result"));
-    });
+            await event.respond(MessageBuilder.content("Hello World!"));
+          })
+    );
 }
 ```
 
@@ -74,3 +77,7 @@ Wiki documentation are designed to match the latest Nyxx release.
 ## Contributing to Nyxx
 
 Read [contributing document](https://github.com/l7ssha/nyxx/blob/development/CONTRIBUTING.md)
+
+## Credits
+
+* [Hackzzila's](https://github.com/Hackzzila) for [nyx](https://github.com/Hackzzila/nyx).
